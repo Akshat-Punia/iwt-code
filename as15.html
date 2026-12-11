@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 15 — Advanced Flexbox</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f1f5f9;
+      color: #334155;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    h1 { text-align: center; color: #0f172a; }
+    h2 {
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 8px;
+      margin-top: 50px;
+      color: #1e293b;
+    }
+    h3 { margin: 20px 0 10px; color: #475569; }
+
+    .container {
+      display: flex;
+      background-color: #e2e8f0;
+      border: 2px dashed #94a3b8;
+      padding: 15px;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background-color: #3b82f6;
+      color: white;
+      font-weight: bold;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card:nth-child(2) { background-color: #10b981; }
+    .card:nth-child(3) { background-color: #f59e0b; }
+    .card:nth-child(4) { background-color: #8b5cf6; }
+    .card:nth-child(5) { background-color: #ec4899; }
+
+    /* =========================================
+       TASK 1: flex-grow
+       ========================================= */
+    .grow-0 { flex-basis: 100px; flex-grow: 0; }
+    .grow-1 { flex-basis: 100px; flex-grow: 1; }
+    .grow-2 { flex-basis: 100px; flex-grow: 2; }
+
+    /* =========================================
+       TASK 2: flex-shrink (400px Container)
+       ========================================= */
+    .shrink-container {
+      width: 400px;
+      padding: 10px;
+    }
+    .shrink-card {
+      flex-basis: 180px; /* 3 * 180 = 540px, causing overflow */
+    }
+    .shrink-0 { flex-shrink: 0; }
+    .shrink-1 { flex-shrink: 1; }
+    .shrink-2 { flex-shrink: 2; }
+    .shrink-3 { flex-shrink: 3; }
+
+    /* =========================================
+       TASK 3: flex-basis
+       ========================================= */
+    .basis-auto { flex-basis: auto; }
+    .basis-content { flex-basis: content; }
+    .basis-0 { flex-basis: 0; }
+    .basis-100 { flex-basis: 100px; }
+    .basis-50p { flex-basis: 50%; }
+
+    /* =========================================
+       TASK 4: flex Shorthand
+       ========================================= */
+    .flex-init { flex: initial; }   /* 0 1 auto */
+    .flex-auto { flex: auto; }      /* 1 1 auto */
+    .flex-none { flex: none; }      /* 0 0 auto */
+    .flex-1    { flex: 1; }         /* 1 1 0% */
+    .flex-custom { flex: 2 1 150px; } /* grow 2, shrink 1, basis 150px */
+
+    /* =========================================
+       TASK 5: Complete Responsive Dashboard
+       ========================================= */
+    .dashboard {
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 20px;
+      background-color: #cbd5e1;
+      padding: 20px;
+      border-radius: 12px;
+      min-height: 300px;
+    }
+
+    .panel {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Visual order rearranged using order property */
+    .sidebar {
+      order: -1;
+      flex: 0 0 220px; /* grow 0, shrink 0, basis 220px */
+      background-color: #1e293b;
+      color: white;
+    }
+
+    .main-content {
+      order: 0;
+      flex: 2 1 400px; /* grow 2, shrink 1, basis 400px */
+    }
+
+    .notifications {
+      order: 1;
+      flex: 1 1 250px; /* grow 1, shrink 1, basis 250px */
+      align-self: flex-start; /* Prevents stretching to full height */
+      border-top: 5px solid #f59e0b;
+    }
+
+    /* Media Query for Small Screens (Mobile view) */
+    @media (max-width: 800px) {
+      .dashboard {
+        flex-flow: column wrap; /* Change to column layout */
+      }
+
+      .sidebar, .main-content, .notifications {
+        flex-basis: auto;
+        width: 100%;
+        align-self: stretch;
+      }
+
+      /* Reorder for mobile: Notifications move above Main Content */
+      .sidebar { order: -1; }
+      .notifications { order: 0; }
+      .main-content { order: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Assignment 15: Advanced Flexbox</h1>
+
+  <!-- TASK 1 -->
+  <h2>Task 1. Demonstrate flex-grow</h2>
+  <p>All cards have <code>flex-basis: 100px</code>. Card 2 and 3 share the remaining space in a 1:2 ratio.</p>
+  <div class="container">
+    <div class="card grow-0">Card 1<br>(grow: 0)</div>
+    <div class="card grow-1">Card 2<br>(grow: 1)</div>
+    <div class="card grow-2">Card 3<br>(grow: 2)</div>
+  </div>
+
+  <!-- TASK 2 -->
+  <h2>Task 2. Demonstrate flex-shrink</h2>
+  <p>Container is <strong>400px</strong>. Cards want to be <strong>180px</strong> each. Total = 540px (overflows).</p>
+  
+  <h3>Test: flex-shrink 0, 1, 2</h3>
+  <div class="container shrink-container">
+    <div class="card shrink-card shrink-0">Shrink: 0</div>
+    <div class="card shrink-card shrink-1">Shrink: 1</div>
+    <div class="card shrink-card shrink-2">Shrink: 2</div>
+  </div>
+
+  <h3>Test: flex-shrink 0, 1, 3</h3>
+  <div class="container shrink-container">
+    <div class="card shrink-card shrink-0">Shrink: 0</div>
+    <div class="card shrink-card shrink-1">Shrink: 1</div>
+    <div class="card shrink-card shrink-3">Shrink: 3</div>
+  </div>
+
+  <!-- TASK 3 -->
+  <h2>Task 3. Demonstrate flex-basis</h2>
+  <div class="container" style="flex-wrap: wrap;">
+    <div class="card basis-auto"><strong>auto</strong><br>Sizes to content</div>
+    <div class="card basis-content"><strong>content</strong><br>Sizes strictly to inner content</div>
+    <div class="card basis-0"><strong>0</strong><br>Collapses to min-content</div>
+    <div class="card basis-100"><strong>100px</strong><br>Fixed start</div>
+    <div class="card basis-50p"><strong>50%</strong><br>Half parent width</div>
+  </div>
+
+  <!-- TASK 4 -->
+  <h2>Task 4. Demonstrate flex shorthand</h2>
+  <p>Shorthand order: <code>flex-grow | flex-shrink | flex-basis</code></p>
+  <div class="container" style="flex-wrap: wrap;">
+    <div class="card flex-init"><strong>initial</strong><br>(0 1 auto)</div>
+    <div class="card flex-auto"><strong>auto</strong><br>(1 1 auto)</div>
+    <div class="card flex-none"><strong>none</strong><br>(0 0 auto)</div>
+    <div class="card flex-1"><strong>1</strong><br>(1 1 0%)</div>
+    <div class="card flex-custom"><strong>2 1 150px</strong><br>(g:2, s:1, b:150px)</div>
+  </div>
+
+  <!-- TASK 5 -->
+  <h2>Task 5. Complete Responsive Dashboard</h2>
+  <p>Resize your browser window below <strong>800px</strong> to see the layout stack vertically and reorder via <code>@media</code> queries.</p>
+
+  <div class="dashboard">
+    <!-- Middle in HTML, but visually centered (order: 0) -->
+    <main class="panel main-content">
+      <h3>Main Content Area</h3>
+      <p>Welcome back! Here are your active assignments and pending grades for the semester.</p>
+    </main>
+
+    <!-- First in HTML, but visually on the left (order: -1) -->
+    <aside class="panel sidebar">
+      <h3>Sidebar Nav</h3>
+      <ul style="padding-left: 20px;">
+        <li>Home</li>
+        <li>Courses</li>
+        <li>Settings</li>
+      </ul>
+    </aside>
+
+    <!-- Last in HTML, visually on the right, top aligned (order: 1) -->
+    <section class="panel notifications">
+      <h3>Alerts</h3>
+      <p>⚠️ You have 2 new messages from your instructor.</p>
+    </section>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+CSE AIFT Students
+Welcome to the page for CSE AIFT students. This page provides important information about the program, its areas of study, skills, projects and career opportunities.
+About CSE AIFT
+CSE AIFT (Artificial Intelligence and Future Technologies) is a specialization offered for B.Tech CSE students. It is designed to provide knowledge and skills in emerging technologies.
+Areas of Study
+The program focuses on the following key areas:
+Artificial Intelligence
+Students learn the concepts of Al and apply them to build imelligent systems that solve real world problems.
+Machine Learning
+Students explore machine learning algorithms and techniques to analyze data, make predictions and automate tasks.
+Data Science
+Students learn data analysis, visualization and statistical methods to gain meaningful insights from data.
+Cloud Computing
+Students understand cloud platforms and services to build scalable and reliable applications.
+Cyber Security
+Students learn security principles and practices to protect systems, data and networks from cyber threats.
+Skills and Development
+The program helps students build strong programming skills and problem solving abilities.
+Programming Skills
+Students write efficient code and develop applications using different programming languages.
+Problem Solving
+Students improve logical thinking and solve complex problems using the right approach.
+Teamwork
+Students work in teams on projects and learn to collaborate effectively.
+Communication
+Students enhance their commanication skills through presentations and reports.
+Projects and Real World Applications
+Students work on mini projects and real world applications. These projects help them apply their knowledge to practical problems and gain hands-on experience.
+Our Goal
+The goal is to prepare students for future technologies and industry needs. We aim to develop skilled professionals and innovators.
+Future is AIFT
+Artificial Intelligence and Future Technologies is the future. As CSE AIFT students, you will be the innovators and leaders of tomorro

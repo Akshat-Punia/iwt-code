@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 14 — Flexbox Fundamentals</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a365d;
+    }
+
+    h2 {
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+      margin-top: 36px;
+      color: #1e293b;
+    }
+
+    h3 {
+      margin: 16px 0 6px;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    /* Common Container & Card Styling */
+    .container {
+      background-color: #e2e8f0;
+      border: 2px dashed #64748b;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 16px 20px;
+      border-radius: 6px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .card:nth-child(2) { background-color: #059669; }
+    .card:nth-child(3) { background-color: #d97706; }
+    .card:nth-child(4) { background-color: #7c3aed; }
+
+    /* =========================================
+       TASK 1: Basic Flexbox Layout
+       ========================================= */
+    .task1-flex {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 10px;
+      min-height: 100px; /* Added height to clearly demonstrate align-items: stretch */
+    }
+
+    /* =========================================
+       TASK 2: All Four Directions
+       ========================================= */
+    .task2-base {
+      display: flex;
+      gap: 10px;
+    }
+    .dir-row { flex-direction: row; }
+    .dir-row-reverse { flex-direction: row-reverse; }
+    .dir-column { flex-direction: column; }
+    .dir-column-reverse { flex-direction: column-reverse; }
+
+    /* =========================================
+       TASK 3: Wrapping
+       ========================================= */
+    .task3-base {
+      display: flex;
+      width: 300px;
+      gap: 10px;
+    }
+    .task3-base .card {
+      width: 130px;
+    }
+    .wrap-nowrap { flex-wrap: nowrap; }
+    .wrap-wrap { flex-wrap: wrap; }
+    .wrap-reverse { flex-wrap: wrap-reverse; }
+
+    /* =========================================
+       TASK 4: All justify-content Values
+       ========================================= */
+    .task4-base {
+      display: flex;
+      height: 80px;
+      align-items: center;
+    }
+    .jc-start { justify-content: flex-start; }
+    .jc-end { justify-content: flex-end; }
+    .jc-center { justify-content: center; }
+    .jc-between { justify-content: space-between; }
+    .jc-around { justify-content: space-around; }
+    .jc-evenly { justify-content: space-evenly; }
+
+    /* =========================================
+       TASK 5: flex vs inline-flex
+       ========================================= */
+    .demo-flex {
+      display: flex;
+      gap: 10px;
+    }
+    .demo-inline-flex {
+      display: inline-flex;
+      gap: 10px;
+    }
+    .inline-text {
+      background-color: #fef08a;
+      padding: 4px 8px;
+      border: 1px solid #eab308;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Assignment 14: College Dashboard & Flexbox Fundamentals</h1>
+
+  <!-- ==================== TASK 1 ==================== -->
+  <h2>Task 1. Basic Flexbox Layout</h2>
+  <p><code>display: flex</code>, <code>flex-direction: row</code>, <code>justify-content: flex-start</code>, <code>align-items: stretch</code>, <code>gap: 10px</code></p>
+  <div class="container task1-flex">
+    <div class="card">Attendance</div>
+    <div class="card">Assignments</div>
+    <div class="card">Results</div>
+    <div class="card">Timetable</div>
+  </div>
+
+  <!-- ==================== TASK 2 ==================== -->
+  <h2>Task 2. Test All Four Directions</h2>
+
+  <h3>flex-direction: row (Left to Right)</h3>
+  <div class="container task2-base dir-row">
+    <div class="card">Attendance</div>

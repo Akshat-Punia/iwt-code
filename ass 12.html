@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard Notification</title>
+  <style>
+    /* Basic styling for the dashboard layout */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .dashboard-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Requirement 4: Add enough content to make the page scrollable */
+    .announcement {
+      background-color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      height: 100px; /* Artificial height to quickly make the page scrollable */
+    }
+
+    /* Requirement 1: position: fixed to keep it at the bottom-right */
+    .fixed-wrapper {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    /* Requirement 2: position: relative on the container to anchor the count badge */
+    .notification-container {
+      position: relative; 
+      display: inline-block;
+    }
+
+    /* Styling the circular button */
+    .notification-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notification-btn:hover {
+      background-color: #0056b3;
+    }
+
+    /* Requirement 3: position: absolute for the notification count */
+    .notification-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: red;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-content">
+    <h1>Student Dashboard</h1>
+    
+    <!-- Dummy content to enable scrolling -->
+    <div class="announcement"><h3>Announcement 1</h3><p>Complete the HTML assignment before Friday.</p></div>
+    <div class="announcement"><h3>Announcement 2</h3><p>Prepare for the upcoming CSS practical assessment.</p></div>
+    <div class="announcement"><h3>Announcement 3</h3><p>The practice test is available on the student portal.</p></div>
+    <div class="announcement"><h3>Announcement 4</h3><p>Submit your web development project.</p></div>
+    <div class="announcement"><h3>Announcement 5</h3><p>Library books are due next week.</p></div>
+    <div class="announcement"><h3>Announcement 6</h3><p>Register for the upcoming coding hackathon.</p></div>
+    <div class="announcement"><h3>Announcement 7</h3><p>Mid-semester feedback forms are open.</p></div>
+    <div class="announcement"><h3>Announcement 8</h3><p>Campus placements begin next month.</p></div>
+  </div>
+
+  <!-- Notification Area -->
+  <div class="fixed-wrapper">
+    <div class="notification-container">
+      <button class="notification-btn">🔔</button>
+      <div class="notification-count">3</div>
+    </div>
+  </div>
+
+</body>
+</html>

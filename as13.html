@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Website</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    /* Header Styling */
+    .college-header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .college-header h1 {
+      font-size: 36px;
+    }
+
+    /* Requirement 1: position: sticky for the navigation bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      background-color: #333;
+      padding: 15px;
+      text-align: center;
+      /* Requirement 5: Use z-index to keep nav above scrolling content */
+      z-index: 100; 
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .sticky-nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .sticky-nav a:hover {
+      color: #ffd700;
+    }
+
+    /* Course Section */
+    .courses-section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      /* Extra padding at bottom to allow scrolling past the fixed button */
+      padding-bottom: 150px; 
+    }
+
+    /* Requirement 2: position: relative for the course card */
+    .course-card {
+      position: relative;
+      background-color: white;
+      width: 300px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .course-card h3 {
+      margin-bottom: 15px;
+      color: #004080;
+    }
+
+    .course-card p {
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* Requirement 3: position: absolute for the NEW badge */
+    .new-badge {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      background-color: #e60000;
+      color: white;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 20px;
+      /* Requirement 5: Use z-index to manage overlapping elements */
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Requirement 4: position: fixed for the floating help button */
+    .help-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #ff9900;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      /* Requirement 5: Keep the help button above absolutely everything */
+      z-index: 1000; 
+    }
+
+    .help-button:hover {
+      background-color: #e68a00;
+    }
+
+    /* Dummy height to ensure the page is scrollable */
+    .spacer {
+      height: 800px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header containing the college name -->
+  <header class="college-header">
+    <h1>Global Tech University</h1>
+    <p>Empowering the Innovators of Tomorrow</p>
+  </header>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky-nav">
+    <a href="#">Home</a>
+    <a href="#">Admissions</a>
+    <a href="#">Courses</a>
+    <a href="#">Campus Life</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <!-- Course Section with Multiple Cards -->
+  <main class="courses-section">
+    
+    <!-- Course Card 1 with NEW Badge -->
+    <div class="course-card">
+      <div class="new-badge">NEW</div>
+      <h3>B.Sc. Artificial Intelligence</h3>
+      <p>Dive deep into machine learning, neural networks, and the future of technology with our newest degree program.</p>
+    </div>
+
+    <!-- Course Card 2 -->
+    <div class="course-card">
+      <h3>B.Tech Computer Science</h3>
+      <p>Learn software engineering, web development, and data structures in this comprehensive foundational course.</p>
+    </div>
+
+    <!-- Course Card 3 -->
+    <div class="course-card">
+      <h3>MBA Digital Marketing</h3>
+      <p>Master SEO, social media strategies, and digital analytics to lead the modern marketing world.</p>
+    </div>
+
+  </main>
+
+  <!-- Spacer to demonstrate scrolling and sticky behavior -->
+  <div class="spacer"></div>
+
+  <!-- Floating Help Button -->
+  <button class="help-button">💬 Need Help?</button>
+
+</body>
+</html>
